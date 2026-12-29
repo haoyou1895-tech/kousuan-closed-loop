@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>手写口算 · 新作业</title>
+<style>body{margin:auto;max-width:960px;background:#f2f6f8;color:#183449;padding:16px;font:16px/1.6 "Microsoft YaHei",sans-serif}
+h1{font-size:23px;margin:6px 0}button{font:inherit;border:1px solid #c6d6de;border-radius:7px;background:white;color:inherit;padding:7px 14px;cursor:pointer}#send{background:#006e69;color:white}#send:disabled{opacity:.45}canvas{width:100%;display:block;touch-action:none;background:white;border-radius:10px}nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0}#note{margin-left:auto}p{margin:4px 0;color:#416176}</style>
+<h1>手写口算 · 新作业</h1><p>用鼠标、手指或手写笔在等号后写答案。笔迹保存在本机，识别后请按实际结果反馈。只写数字，不填写姓名。</p>
+<nav><button id="undo">撤销一笔</button><button id="reset">清空笔迹</button><span id="note"></span><button id="send">送去识别 →</button></nav>
+<canvas id="sheet" width="1440" height="864"></canvas>
+<script>
+const el=id=>document.getElementById(id),c=el('sheet'),g=c.getContext('2d'),key='ink.math.v1'
+const qs=['135 + 42','700 + 20','36 ÷ 4','52 − 18','3.5 + 2','14 × 5','84 ÷ 7','8.6 − 2','19 + 28','24 × 3','50 − 17','65 + 35']
+let lines=JSON.parse(localStorage.getItem(key)||'[]'),active=null
+function paint(){
+ g.fillStyle='#fffef9';g.fillRect(0,0,c.width,c.height);g.font='52px Arial';g.fillStyle='#24282b'
+ qs.forEach((q,i)=>g.fillText(q+' =',66+i%2*700,107+Math.floor(i/2)*130))
+ g.strokeStyle='#212941';g.lineWidth=5.3;g.lineJoin=g.lineCap='round'
+ for(let l of lines){g.beginPath();g.moveTo(...l[0]);for(let p of l)g.lineTo(...p);g.stroke()}
+ let n=new Set(lines.map(l=>l[0][0]>700?1+2*Math.floor((l[0][1]-15)/130):2*Math.floor((l[0][1]-15)/130)).filter(i=>i>=0&&i<12)).size
+ el('note').textContent=n+' / 12 题有笔迹';el('send').disabled=n<12
+}
+function point(e){let r=c.getBoundingClientRect();return [(e.clientX-r.left)*1440/r.width,(e.clientY-r.top)*864/r.height]}
+function save(){localStorage.setItem(key,JSON.stringify(lines));paint()}
+c.onpointerdown=e=>{if(active!==null)return;active=e.pointerId;c.setPointerCapture(active);lines.push([point(e)]);paint()}
+c.onpointermove=e=>{if(active===e.pointerId){lines.at(-1).push(point(e));paint()}}
+c.onpointerup=c.onpointercancel=e=>{if(active===e.pointerId){active=null;save()}}
+el('undo').onclick=()=>{lines.pop();save()};el('reset').onclick=()=>{if(confirm('清空这张作业上的所有手写笔迹？')){lines=[];save()}}
+el('send').onclick=()=>{el('send').disabled=true;el('note').textContent='识别中，请稍候…';c.toBlob(async blob=>{
+ try{let f=new FormData();f.append('file',blob,'browser_ink_v1.png');let r=await fetch('/predict',{method:'POST',body:f});if(!r.ok)throw Error();let pred=await r.json();location.href='/?ink='+pred.id}
+ catch(e){paint();el('note').textContent='识别失败，笔迹已保存，请重试'}})}
+paint()</script></html>

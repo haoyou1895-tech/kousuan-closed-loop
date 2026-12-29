@@ -1,0 +1,78 @@
+{
+  "raw": {
+    "A": {
+      "pages": 7,
+      "mean": 65.76485714285714,
+      "median": 64.088,
+      "missed": 3,
+      "total": 241,
+      "extra": 2,
+      "miss_rate": 0.012448132780082987,
+      "submitted": 240,
+      "extra_rate": 0.008333333333333333,
+      "matched": 238
+    },
+    "B": {
+      "pages": 7,
+      "mean": 4.135,
+      "median": 2.166,
+      "missed": 0,
+      "total": 240,
+      "extra": 0,
+      "miss_rate": 0.0,
+      "submitted": 240,
+      "extra_rate": 0.0,
+      "matched": 240
+    },
+    "paired_seconds_saved": [
+      70.491,
+      78.943,
+      60.421,
+      44.17100000000001,
+      50.329,
+      64.669,
+      62.38499999999999
+    ],
+    "mean_seconds_saved": 61.62985714285714,
+    "saving_fraction": 0.93712447377453,
+    "miss_rate_change": -0.012448132780082987
+  },
+  "cleaned": {
+    "A": {
+      "pages": 7,
+      "mean": 65.76485714285714,
+      "median": 64.088,
+      "missed": 2,
+      "total": 240,
+      "extra": 2,
+      "miss_rate": 0.008333333333333333,
+      "submitted": 240,
+      "extra_rate": 0.008333333333333333,
+      "matched": 238
+    },
+    "B": {
+      "pages": 7,
+      "mean": 4.135,
+      "median": 2.166,
+      "missed": 0,
+      "total": 240,
+      "extra": 0,
+      "miss_rate": 0.0,
+      "submitted": 240,
+      "extra_rate": 0.0,
+      "matched": 240
+    },
+    "paired_seconds_saved": [
+      70.491,
+      78.943,
+      60.421,
+      44.17100000000001,
+      50.329,
+      64.669,
+      62.38499999999999
+    ],
+    "mean_seconds_saved": 61.62985714285714,
+    "saving_fraction": 0.93712447377453,
+    "miss_rate_change": -0.008333333333333333
+  }
+}

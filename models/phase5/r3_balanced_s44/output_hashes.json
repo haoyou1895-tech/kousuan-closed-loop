@@ -1,0 +1,8 @@
+{
+  "det/weights/best.pt": "f625498f3b583423beb1a07d5191dead2642afd2a61051ab73f19bd34705df16",
+  "det/results.csv": "52ddd243281e4ead861be0c263bbda741b766f034d4d0ee7fe30f6d1a78662f4",
+  "rec/best.pdparams": "ec12a79d8e3f07eeaf3b8f2c7b7e6ed11cb9a3c09572a934748dd6f1ddaf30dc",
+  "recognized.json": "5d4b2ee60d5347363b18d1a607a0101381d0deba89a6c9e799b71435dc13b327",
+  "scores.json": "af3df827ca774e178ed597968186e6b4737a5bc748349d04ae785d00134b59ad",
+  "reviewed.json": "998dec78bf22a15ba50b7922622d7d3473c527a1f383a71af8d26afaeaf3ab68"
+}

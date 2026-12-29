@@ -1,0 +1,67 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>作业识别复核 · R0</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4f8;color:#173751;font:16px "Microsoft YaHei",sans-serif}
+header,footer{background:white;padding:14px 3%;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #ddd}b{font-size:20px}#progress{color:#067766}main{display:grid;grid-template-columns:55% 45%;height:calc(100vh - 158px)}
+section{overflow:auto;padding:12px}#pic{position:relative}img{display:block;width:100%}.box{position:absolute;border:1px solid #0086ed;cursor:pointer}.focus{outline:3px solid #e25605;background:#ffd68533}
+article{background:white;padding:8px;margin-bottom:6px;display:grid;grid-template-columns:49% 51%;align-items:center;cursor:pointer}
+canvas{width:100%}code{font:bold 19px monospace;padding-left:8px;overflow-wrap:anywhere}
+label,button{background:#edf3fa;padding:9px 12px;border-radius:7px;cursor:pointer;border:none;color:inherit;font:inherit}
+label:has(:checked){background:#d3eee8;color:#005e50}button{background:#106b60;color:white}button:disabled{opacity:.4;cursor:default}
+small{color:#506476}footer{position:sticky;bottom:0}#status{font-size:14px}#opts{display:flex;gap:5px;flex-wrap:wrap}
+@media(max-width:900px){main{height:65vh;grid-template-columns:45% 55%}code{font-size:14px}}
+</style>
+<header><b>算式识别复核</b><strong id="progress"></strong><small>先查左图漏框、多框，再看右侧原图与识别文字。按纸面抄写判断，算错但抄对也算对。* 表示 ×，/ 表示 ÷。</small></header>
+<main><section id="left"><div id="pic"><img id="page" alt="候选原图"></div></section><section id="list"></section></main>
+<footer><div id="opts"></div><button id="send" disabled>保存并继续</button><span id="status"></span></footer>
+<script>
+const $=id=>document.getElementById(id),img=$('page'),send=$('send')
+let task,start,busy=false
+const chosen=()=>Array.from(document.querySelectorAll('input:checked'),n=>n.value)
+async function load(){
+ send.disabled=true; $('opts').replaceChildren();$('list').replaceChildren()
+ document.querySelectorAll('.box').forEach(b=>b.remove())
+ task=await (await fetch('/next')).json()
+ if(!task.id){$('progress').textContent='48 张已保存，可以关闭页面';img.removeAttribute('src');return}
+ const n=task.id
+ $('progress').textContent='第 '+Math.ceil(n/16)+' 轮 · '+((n-1)%16+1)+' / 16'
+ img.src='/img/'+n;await img.decode()
+ const W=img.naturalWidth,H=img.naturalHeight
+ for(const r of task.rows.sort((a,b)=>a.box[1]-b.box[1])){
+  const [x,y,u,v]=r.box
+  const box=document.createElement('div');box.className='box'
+  box.style.cssText='left:'+x*100+'%;top:'+y*100+'%;width:'+(u-x)*100+'%;height:'+(v-y)*100+'%'
+  $('pic').append(box)
+  const row=document.createElement('article'),c=document.createElement('canvas'),txt=document.createElement('code')
+  c.width=Math.max(1,Math.round(W*(u-x)));c.height=Math.max(1,Math.round(H*(v-y)))
+  c.getContext('2d').drawImage(img,x*W,y*H,(u-x)*W,(v-y)*H,0,0,c.width,c.height)
+  txt.textContent=r.text||'（空）';row.append(c,txt);$('list').append(row)
+  for(const el of [row,box]){
+   el.onmouseenter=()=>{row.classList.add('focus');box.classList.add('focus')}
+   el.onmouseleave=()=>{row.classList.remove('focus');box.classList.remove('focus')}
+   el.onclick=()=>{(el===box?row:box).scrollIntoView({block:'center'})}
+  }
+ }
+ for(const type of task.types){
+  const l=document.createElement('label'),input=document.createElement('input')
+  input.type='checkbox';input.value=type;l.append(input,type);$('opts').append(l)
+  input.onchange=()=>{
+   if(input.checked)document.querySelectorAll('input').forEach(t=>{if(t!==input&&(type==='全对'||t.value==='全对'))t.checked=false})
+   send.disabled=busy||!chosen().length
+  }
+ }
+ $('left').scrollTop=$('list').scrollTop=0;start=performance.now()
+}
+send.onclick=async()=>{
+ if(busy||!chosen().length)return
+ busy=true;send.disabled=true
+ try{
+ const r=await fetch('/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:task.id,types:chosen(),seconds:(performance.now()-start)/1000})})
+ if(!r.ok)throw Error()
+ $('status').textContent='已保存 '+task.id+' / 48'+(task.id%16===0?' · 本轮结束，可暂停':'')
+ await load()
+ }catch(e){$('status').textContent='请刷新页面核对保存进度'}
+ finally{busy=false}
+}
+load().catch(()=>{$('status').textContent='加载失败，请刷新'})
+</script></html>

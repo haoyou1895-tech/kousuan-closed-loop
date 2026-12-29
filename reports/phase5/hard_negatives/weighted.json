@@ -1,0 +1,66 @@
+[
+  {
+    "factor": 1,
+    "epoch": 0,
+    "correct": 823,
+    "with7": 123,
+    "with2": 222,
+    "sample": "700+20=220"
+  },
+  {
+    "factor": 1,
+    "epoch": 1,
+    "correct": 825,
+    "with7": 122,
+    "with2": 223,
+    "sample": "700+20=220"
+  },
+  {
+    "factor": 1,
+    "epoch": 2,
+    "correct": 830,
+    "with7": 125,
+    "with2": 223,
+    "sample": "700+20=220"
+  },
+  {
+    "factor": 1,
+    "epoch": 3,
+    "correct": 822,
+    "with7": 123,
+    "with2": 221,
+    "sample": "700+20=220"
+  },
+  {
+    "factor": 4,
+    "epoch": 0,
+    "correct": 823,
+    "with7": 123,
+    "with2": 222,
+    "sample": "700+20=220"
+  },
+  {
+    "factor": 4,
+    "epoch": 1,
+    "correct": 825,
+    "with7": 123,
+    "with2": 222,
+    "sample": "700+20=220"
+  },
+  {
+    "factor": 4,
+    "epoch": 2,
+    "correct": 827,
+    "with7": 123,
+    "with2": 223,
+    "sample": "700+20=220"
+  },
+  {
+    "factor": 4,
+    "epoch": 3,
+    "correct": 819,
+    "with7": 122,
+    "with2": 219,
+    "sample": "700+20=220"
+  }
+]

@@ -1,0 +1,281 @@
+{
+  "totals": {
+    "total": 957,
+    "correct": 840,
+    "missed": 4,
+    "extra": 41,
+    "wrong_text": 113,
+    "edits": 158,
+    "detection_pass": 8,
+    "full_pass": 0,
+    "pages": 24,
+    "edits_per_page": 6.583333333333333,
+    "line_accuracy": 0.877742946708464
+  },
+  "details": [
+    {
+      "file": "102.jpg",
+      "total": 45,
+      "correct": 45,
+      "missed": 0,
+      "extra": 1,
+      "wrong_text": 0,
+      "edits": 1,
+      "detection_pass": false,
+      "full_pass": false
+    },
+    {
+      "file": "113.jpg",
+      "total": 45,
+      "correct": 24,
+      "missed": 0,
+      "extra": 2,
+      "wrong_text": 21,
+      "edits": 23,
+      "detection_pass": false,
+      "full_pass": false
+    },
+    {
+      "file": "116.jpg",
+      "total": 12,
+      "correct": 12,
+      "missed": 0,
+      "extra": 1,
+      "wrong_text": 0,
+      "edits": 1,
+      "detection_pass": false,
+      "full_pass": false
+    },
+    {
+      "file": "150.jpg",
+      "total": 30,
+      "correct": 30,
+      "missed": 0,
+      "extra": 1,
+      "wrong_text": 0,
+      "edits": 1,
+      "detection_pass": false,
+      "full_pass": false
+    },
+    {
+      "file": "187.jpg",
+      "total": 30,
+      "correct": 28,
+      "missed": 0,
+      "extra": 1,
+      "wrong_text": 2,
+      "edits": 3,
+      "detection_pass": false,
+      "full_pass": false
+    },
+    {
+      "file": "308.jpg",
+      "total": 30,
+      "correct": 30,
+      "missed": 0,
+      "extra": 1,
+      "wrong_text": 0,
+      "edits": 1,
+      "detection_pass": false,
+      "full_pass": false
+    },
+    {
+      "file": "405.jpg",
+      "total": 30,
+      "correct": 23,
+      "missed": 4,
+      "extra": 0,
+      "wrong_text": 3,
+      "edits": 7,
+      "detection_pass": false,
+      "full_pass": false
+    },
+    {
+      "file": "435.jpg",
+      "total": 45,
+      "correct": 36,
+      "missed": 0,
+      "extra": 2,
+      "wrong_text": 9,
+      "edits": 11,
+      "detection_pass": false,
+      "full_pass": false
+    },
+    {
+      "file": "438.jpg",
+      "total": 45,
+      "correct": 40,
+      "missed": 0,
+      "extra": 2,
+      "wrong_text": 5,
+      "edits": 7,
+      "detection_pass": false,
+      "full_pass": false
+    },
+    {
+      "file": "440.jpg",
+      "total": 45,
+      "correct": 37,
+      "missed": 0,
+      "extra": 0,
+      "wrong_text": 8,
+      "edits": 8,
+      "detection_pass": true,
+      "full_pass": false
+    },
+    {
+      "file": "443.jpg",
+      "total": 45,
+      "correct": 36,
+      "missed": 0,
+      "extra": 3,
+      "wrong_text": 9,
+      "edits": 12,
+      "detection_pass": false,
+      "full_pass": false
+    },
+    {
+      "file": "452.jpg",
+      "total": 45,
+      "correct": 41,
+      "missed": 0,
+      "extra": 1,
+      "wrong_text": 4,
+      "edits": 5,
+      "detection_pass": false,
+      "full_pass": false
+    },
+    {
+      "file": "454.jpg",
+      "total": 45,
+      "correct": 40,
+      "missed": 0,
+      "extra": 0,
+      "wrong_text": 5,
+      "edits": 5,
+      "detection_pass": true,
+      "full_pass": false
+    },
+    {
+      "file": "462.jpg",
+      "total": 45,
+      "correct": 42,
+      "missed": 0,
+      "extra": 2,
+      "wrong_text": 3,
+      "edits": 5,
+      "detection_pass": false,
+      "full_pass": false
+    },
+    {
+      "file": "484.jpg",
+      "total": 45,
+      "correct": 41,
+      "missed": 0,
+      "extra": 0,
+      "wrong_text": 4,
+      "edits": 4,
+      "detection_pass": true,
+      "full_pass": false
+    },
+    {
+      "file": "541.jpg",
+      "total": 45,
+      "correct": 42,
+      "missed": 0,
+      "extra": 0,
+      "wrong_text": 3,
+      "edits": 3,
+      "detection_pass": true,
+      "full_pass": false
+    },
+    {
+      "file": "542.jpg",
+      "total": 45,
+      "correct": 43,
+      "missed": 0,
+      "extra": 0,
+      "wrong_text": 2,
+      "edits": 2,
+      "detection_pass": true,
+      "full_pass": false
+    },
+    {
+      "file": "543.jpg",
+      "total": 45,
+      "correct": 41,
+      "missed": 0,
+      "extra": 1,
+      "wrong_text": 4,
+      "edits": 5,
+      "detection_pass": false,
+      "full_pass": false
+    },
+    {
+      "file": "548.jpg",
+      "total": 45,
+      "correct": 43,
+      "missed": 0,
+      "extra": 1,
+      "wrong_text": 2,
+      "edits": 3,
+      "detection_pass": false,
+      "full_pass": false
+    },
+    {
+      "file": "551.jpg",
+      "total": 45,
+      "correct": 43,
+      "missed": 0,
+      "extra": 4,
+      "wrong_text": 2,
+      "edits": 6,
+      "detection_pass": false,
+      "full_pass": false
+    },
+    {
+      "file": "554.jpg",
+      "total": 45,
+      "correct": 42,
+      "missed": 0,
+      "extra": 0,
+      "wrong_text": 3,
+      "edits": 3,
+      "detection_pass": true,
+      "full_pass": false
+    },
+    {
+      "file": "584.jpg",
+      "total": 45,
+      "correct": 43,
+      "missed": 0,
+      "extra": 18,
+      "wrong_text": 2,
+      "edits": 20,
+      "detection_pass": false,
+      "full_pass": false
+    },
+    {
+      "file": "73.jpg",
+      "total": 30,
+      "correct": 18,
+      "missed": 0,
+      "extra": 0,
+      "wrong_text": 12,
+      "edits": 12,
+      "detection_pass": true,
+      "full_pass": false
+    },
+    {
+      "file": "83.jpg",
+      "total": 30,
+      "correct": 20,
+      "missed": 0,
+      "extra": 0,
+      "wrong_text": 10,
+      "edits": 10,
+      "detection_pass": true,
+      "full_pass": false
+    }
+  ]
+}

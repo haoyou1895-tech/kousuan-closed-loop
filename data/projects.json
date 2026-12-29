@@ -1,0 +1,22 @@
+{
+  "计时对照-A纯手工": {
+    "project_id": 2,
+    "n_images": 7,
+    "dir": "data/timing/A/images"
+  },
+  "计时对照-B预标注": {
+    "project_id": 3,
+    "n_images": 7,
+    "dir": "data/timing/B/images"
+  },
+  "R2增量-100张": {
+    "project_id": 4,
+    "n_images": 100,
+    "dir": "data/b100/images"
+  },
+  "R3主动学习-86张": {
+    "project_id": 5,
+    "n_images": 86,
+    "dir": "data/active/images"
+  }
+}

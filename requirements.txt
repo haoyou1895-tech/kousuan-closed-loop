@@ -1,0 +1,23 @@
+# 依赖清单（按需分批安装，不必一次全装）
+
+# —— 核心训练与推理（D1 必需）——
+torch>=2.5                 # 已装 2.11.0+cu128
+torchvision>=0.20
+ultralytics>=8.3           # YOLOv8 训练与导出
+opencv-python>=4.8
+numpy>=1.24,<2.0
+pyyaml>=6.0
+matplotlib>=3.7            # 出图
+requests>=2.28             # 调 Label Studio API
+
+# —— 标注平台（D2）——
+label-studio>=1.12
+
+# —— 预标注与零样本基线（D5）——
+# 注意：paddle 在本机只用推理，不用于训练（训练走 PyTorch CRNN）
+paddlepaddle>=3.0
+paddleocr>=2.7
+
+# —— 量化与部署（D14）——
+onnx>=1.16
+onnxruntime>=1.18

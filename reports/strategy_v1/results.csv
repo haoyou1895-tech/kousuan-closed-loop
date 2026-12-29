@@ -1,0 +1,10 @@
+seed,arm,total,correct,missed,extra,wrong_text,edits
+42,feedback,957,852,5,38,100,143
+42,matched,957,844,3,37,110,150
+42,balanced,957,837,6,26,114,146
+43,feedback,957,842,9,24,106,139
+43,matched,957,845,5,74,107,186
+43,balanced,957,856,3,41,98,142
+44,feedback,957,852,4,32,101,137
+44,matched,957,860,4,41,93,138
+44,balanced,957,840,5,45,112,162

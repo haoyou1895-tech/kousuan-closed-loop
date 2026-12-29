@@ -1,0 +1,11 @@
+﻿model_version,issue
+m0_v0,记录的提交 53dde54 不含 src/train_yolo.py
+m0_v0,台账 train_images/train_boxes=30/1078 等于全版总数，实际训练划分为 24/868
+m1_v1,台账 train_images/train_boxes=38/1356 等于全版总数，实际训练划分为 32/1146
+m1_v2,台账 train_images/train_boxes=38/1348 等于全版总数，实际训练划分为 32/1138
+m0_v0_s43,台账 train_images/train_boxes=30/1078 等于全版总数，实际训练划分为 24/868
+m0_v0_s44,台账 train_images/train_boxes=30/1078 等于全版总数，实际训练划分为 24/868
+m2_v2_s42,台账 train_images/train_boxes=130/4505 等于全版总数，实际训练划分为 124/4295
+m2_v2_s43,台账 train_images/train_boxes=130/4505 等于全版总数，实际训练划分为 124/4295
+m3_v3_s42,台账 train_images/train_boxes=216/8030 等于全版总数，实际训练划分为 210/7820
+m3_v3_s43,台账 train_images/train_boxes=216/8030 等于全版总数，实际训练划分为 210/7820

@@ -1,0 +1,6 @@
+﻿data_version,manifest_rows,train_images_manifest,val_images_manifest,other_split_images,total_images_manifest,train_boxes_manifest,val_boxes_manifest,total_boxes_manifest,label_files,extra_label_files,missing_label_files,label_lines_total,label_mismatch_files,train_txt_lines,val_txt_lines,train_txt_matches_manifest,val_txt_matches_manifest,train_val_overlap,images_dir_count,missing_image_files,extra_image_files,duplicate_manifest_names,version_json_counts_match,version_json_code_commit,notes
+dv0.1,30,24,6,0,30,868,210,1078,30,0,0,1078,0,24,6,是,是,0,30,0,0,0,是,53dde54,通过
+dv1.0,38,32,6,0,38,1146,210,1356,38,0,0,1356,0,32,6,是,是,0,38,0,0,0,是,17476b6,通过
+dv1.1,38,32,6,0,38,1138,210,1348,38,0,0,1348,0,32,6,是,是,0,38,0,0,0,是,(缺失),version.json 未记录 code_commit
+dv2.0,130,124,6,0,130,4295,210,4505,130,0,0,4505,0,124,6,是,是,0,130,0,0,0,是,17476b6,通过
+dv3.0,216,210,6,0,216,7820,210,8030,216,0,0,8030,0,210,6,是,是,0,216,0,0,0,是,17476b6,通过

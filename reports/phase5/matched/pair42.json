@@ -1,0 +1,14 @@
+[
+  {
+    "seed": 42,
+    "arm": "matched",
+    "edits_page": 6.25,
+    "accuracy": 0.8819226750261233
+  },
+  {
+    "seed": 42,
+    "arm": "feedback",
+    "edits_page": 5.958333333333333,
+    "accuracy": 0.890282131661442
+  }
+]

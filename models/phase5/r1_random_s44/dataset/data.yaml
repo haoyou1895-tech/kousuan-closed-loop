@@ -1,0 +1,5 @@
+names:
+- formula_row
+path: D:/...AAA学习/人工智能课程实训/大作业/models/phase5/r1_random_s44/dataset
+train: images/train
+val: images/val

@@ -1,0 +1,142 @@
+{
+  "schema": "timing_api_summary/v1",
+  "data_origin": "MOCK",
+  "mock_selftest": true,
+  "generated_at_utc": "2026-12-17T08:03:23Z",
+  "meta": {
+    "argv": [
+      "src/timing_api.py",
+      "--self-test"
+    ],
+    "projects": {
+      "A": 902,
+      "B": 903
+    },
+    "page_size": 2,
+    "note": "MOCK 自测数据，与真实项目无关"
+  },
+  "source": {
+    "type": "Label Studio public read-only API",
+    "endpoints": [
+      "GET /api/tasks/?project={pid}&page={n}&page_size={m}",
+      "GET /api/tasks/{tid}/"
+    ],
+    "sqlite_accessed": false,
+    "task_text_or_result_printed": false
+  },
+  "rules": {
+    "grouping": "仅按任务所属项目号分组；文件名只作追溯字段，不参与分组或判定。",
+    "annotation_state": "was_cancelled=false 记为 active；true 记为 cancelled，单独计数不进耗时统计。",
+    "duration_status": "ok: lead_time>0；missing: null/无法解析；non_positive: <=0。",
+    "median_annotation_lead_s": "所有 active 且 duration_status=ok 的 annotation 的 lead_time 中位数；分母=active_duration_ok。",
+    "median_task_latest_lead_s": "同一任务多次 active 提交时取 created_at 最大（并列取标注 ID 最大）的一次作为该任务值；只对最新状态为 ok 的任务求中位数；分母=tasks_valid_latest。",
+    "duplicates": "跨页重复任务按 task_id 去重；同一任务内重复 annotation_id 去重；重复数单独计数。"
+  },
+  "groups": [
+    {
+      "group": "A",
+      "project_id": 902,
+      "tasks_unique": 4,
+      "tasks_with_annotations": 4,
+      "tasks_without_annotations": 0,
+      "tasks_multiple_active": 2,
+      "annotations_total": 6,
+      "annotations_active": 5,
+      "annotations_cancelled": 1,
+      "active_duration_ok": 3,
+      "active_duration_missing": 1,
+      "active_duration_non_positive": 1,
+      "cancelled_duration_ok": 1,
+      "cancelled_duration_missing": 0,
+      "cancelled_duration_non_positive": 0,
+      "tasks_valid_latest": 2,
+      "median_annotation_lead_s": 20.0,
+      "median_task_latest_lead_s": 25.0,
+      "pagination": {
+        "pages_fetched": 2,
+        "tasks_unique": 4,
+        "duplicate_task_rows_skipped": 0,
+        "total_field_reported": 4,
+        "stopped_by": "total_reached"
+      },
+      "detail_requests": 4,
+      "duplicate_annotation_ids_skipped": 0,
+      "warnings": []
+    },
+    {
+      "group": "B",
+      "project_id": 903,
+      "tasks_unique": 3,
+      "tasks_with_annotations": 3,
+      "tasks_without_annotations": 0,
+      "tasks_multiple_active": 1,
+      "annotations_total": 5,
+      "annotations_active": 4,
+      "annotations_cancelled": 1,
+      "active_duration_ok": 4,
+      "active_duration_missing": 0,
+      "active_duration_non_positive": 0,
+      "cancelled_duration_ok": 1,
+      "cancelled_duration_missing": 0,
+      "cancelled_duration_non_positive": 0,
+      "tasks_valid_latest": 3,
+      "median_annotation_lead_s": 4.0,
+      "median_task_latest_lead_s": 3.0,
+      "pagination": {
+        "pages_fetched": 2,
+        "tasks_unique": 3,
+        "duplicate_task_rows_skipped": 1,
+        "total_field_reported": 4,
+        "stopped_by": "total_reached"
+      },
+      "detail_requests": 3,
+      "duplicate_annotation_ids_skipped": 1,
+      "warnings": []
+    }
+  ],
+  "integrity": {
+    "duplicate_task_rows_skipped_total": 1,
+    "duplicate_annotation_ids_skipped_total": 1,
+    "pages_fetched_total": 4,
+    "detail_requests_total": 7,
+    "raw_event_rows": 11,
+    "raw_task_rows": 7
+  },
+  "focus_task": {
+    "focus_task_id": 9001,
+    "found_in_queried_projects": true,
+    "queried_project_ids": {
+      "A": 902,
+      "B": 903
+    },
+    "memberships": [
+      {
+        "project_id": 902,
+        "group": "A",
+        "annotation_count": 1,
+        "active_count": 1,
+        "cancelled_count": 0,
+        "prediction_count_at_query": 0,
+        "image_name": "9001.jpg",
+        "annotations": [
+          {
+            "annotation_id": 91001,
+            "annotation_state": "active",
+            "lead_time_raw": "10.0",
+            "lead_time_s": "10",
+            "duration_status": "ok",
+            "created_at": "2026-01-01T10:00:00Z",
+            "updated_at": "2026-01-01T10:00:00Z"
+          }
+        ]
+      }
+    ],
+    "evidence_limits": [
+      "仅记录公开只读 API 在本次查询时刻返回的字段，不代表历史时刻界面状态。",
+      "prediction_count_at_query 是查询时刻任务下挂着的预测条数，不能证明标注时是否展示过预标注。",
+      "lead_time 为平台记录值，本脚本无法核实其对应的人工操作过程。",
+      "项目归属只能证明任务当前位于哪个项目，不能单独解释历史文档/清单的冲突记载。",
+      "未读取 SQLite、未读取任务文本与标注结果内容。"
+    ]
+  }
+}

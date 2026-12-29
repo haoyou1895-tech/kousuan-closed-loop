@@ -1,0 +1,3 @@
+﻿group,project_id,tasks_unique,tasks_with_annotations,tasks_without_annotations,tasks_multiple_active,annotations_total,annotations_active,annotations_cancelled,active_duration_ok,active_duration_missing,active_duration_non_positive,tasks_valid_latest,median_annotation_lead_s,median_task_latest_lead_s
+A,902,4,4,0,2,6,5,1,3,1,1,2,20.0,25.0
+B,903,3,3,0,1,5,4,1,4,0,0,3,4.0,3.0

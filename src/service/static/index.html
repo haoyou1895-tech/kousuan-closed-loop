@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文档识别 · 在线服务</title>
+<style>
+  :root {
+    --bg: #f6f6f4;
+    --card: #ffffff;
+    --line: #e3e2dd;
+    --text: #23231f;
+    --muted: #6b6a63;
+    --blue: #378ADD;
+    --blue-dark: #185FA5;
+    --red: #E24B4A;
+    --green: #3B6D11;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    font-size: 14px; line-height: 1.6;
+  }
+  header {
+    display: flex; align-items: baseline; gap: 12px;
+    padding: 18px 24px; border-bottom: 1px solid var(--line);
+    background: var(--card);
+  }
+  header h1 { font-size: 15px; font-weight: 500; margin: 0; }
+  header .sub { color: var(--muted); font-size: 12px; }
+  main { display: flex; gap: 20px; padding: 20px 24px; align-items: flex-start; }
+  .stage { flex: 1; min-width: 0; }
+  .panel { width: 320px; flex-shrink: 0; display: flex; flex-direction: column; gap: 14px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; padding: 16px;
+  }
+  .card h2 { font-size: 13px; font-weight: 500; margin: 0 0 10px; color: var(--muted); }
+  .card h2 .unit { margin-left: 6px; font-size: 11px; font-weight: 400;
+                   padding: 1px 6px; border-radius: 4px;
+                   background: #E6F1FB; color: var(--blue-dark); }
+  #drop {
+    background: var(--card); border: 1px dashed #c9c8c1; border-radius: 12px;
+    padding: 48px 20px; text-align: center; color: var(--muted); cursor: pointer;
+  }
+  #drop.hover { border-color: var(--blue); color: var(--blue-dark); }
+  #wrap { display: none; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+  canvas { display: block; width: 100%; cursor: crosshair; border-radius: 6px; }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .row { display: flex; gap: 8px; margin-top: 12px; }
+  button {
+    flex: 1; font: inherit; font-size: 13px; padding: 9px 12px; border-radius: 8px;
+    border: 1px solid var(--line); background: #fff; color: var(--text); cursor: pointer;
+  }
+  button:hover { border-color: #c9c8c1; }
+  button.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+  button.primary:hover { background: var(--blue-dark); }
+  button:disabled { opacity: .45; cursor: default; }
+  .stat { display: flex; justify-content: space-between; padding: 4px 0; font-size: 13px; }
+  .stat span:first-child { color: var(--muted); }
+  .stat b { font-weight: 500; }
+  #verdict { display: none; margin-top: 12px; padding: 12px; border-radius: 8px; font-size: 13px; }
+  #verdict.ok { display: block; background: #EAF3DE; color: var(--green); }
+  #verdict.no { display: block; background: #F1EFE8; color: var(--muted); }
+  #verdict.act { display: block; background: #E6F1FB; color: var(--blue-dark); }
+  .bar { height: 4px; background: #E6F1FB; border-radius: 2px; overflow: hidden; margin-top: 4px; }
+  .bar i { display: block; height: 100%; background: var(--blue); width: 0; }
+  @media (max-width: 900px) {
+    main { flex-direction: column; }
+    .panel { width: 100%; }
+  }
+#verBox { display: inline-flex; gap: 6px; align-items: center; margin-left: 14px; }
+#verBox select { font-size: 12px; padding: 3px 6px; border: 1px solid #d3d1c7;
+  border-radius: 6px; background: #fff; color: #2c2c2a; max-width: 220px; }
+#verBox button { font-size: 12px; padding: 3px 10px; border: 1px solid #d3d1c7;
+  border-radius: 6px; background: #fff; color: #2c2c2a; cursor: pointer; }
+#verBox button:hover { background: #f1efe8; }
+</style>
+</head>
+<body>
+<header>
+  <h1>文档识别 · 在线服务</h1>
+  <span class="sub" id="modelTag">模型加载中</span>
+  <span id="verBox">
+    <select id="verSel" title="在线模型版本"></select>
+    <button id="btnSwitch" type="button">切换</button>
+    <button id="btnRollback" type="button">回滚</button>
+  </span>
+</header>
+
+<main>
+  <div class="stage">
+    <div id="drop">点击选择照片，或直接把照片拖进来</div>
+
+    <div id="wrap">
+      <canvas id="cv"></canvas>
+      <div class="hint">
+        框错了：点一下那个框，按 Delete 删除 ｜ 漏了：在空白处按住拖出一个新框
+      </div>
+      <div class="row">
+        <button id="btnOk">框都正确</button>
+        <button id="btnSubmit" class="primary">提交修正</button>
+      </div>
+      <div class="row">
+        <button id="btnNext">换一张照片</button>
+      </div>
+      <div id="verdict"></div>
+    </div>
+  </div>
+
+  <aside class="panel">
+    <div class="card">
+      <h2>本次</h2>
+      <div class="stat"><span>模型画出</span><b id="nBoxes">—</b></div>
+      <div class="stat"><span>你保留</span><b id="nKeep">—</b></div>
+      <div class="stat"><span>你删掉的框</span><b id="nDel">—</b></div>
+      <div class="stat"><span>你补画的框</span><b id="nAdd">—</b></div>
+      <div class="stat"><span>推理耗时</span><b id="lat">—</b></div>
+    </div>
+
+    <div class="card">
+      <h2>服务累计</h2>
+      <div class="stat"><span>请求数</span><b id="sReq">—</b></div>
+      <div class="stat"><span>反馈数</span><b id="sFb">—</b></div>
+      <div class="stat"><span>有实质修正</span><b id="sCorr">—</b></div>
+      <div class="stat"><span>已回流</span><b id="sRef">—</b></div>
+      <div class="stat"><span>P95 时延</span><b id="sP95">—</b></div>
+    </div>
+
+    <div class="card">
+      <h2>回流名额<span class="unit">按张计</span></h2>
+      <div id="quotaBox"></div>
+      <div class="hint">
+        每类错误收满额后停止收，防止某一类错误挤满队列。<br>
+        <b>名额算的是图片张数，不是框的个数。</b>删掉 2 个框也只占 1 个名额。
+      </div>
+    </div>
+  </aside>
+</main>
+
+<script>
+const drop = document.getElementById('drop');
+const wrap = document.getElementById('wrap');
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+const verdictEl = document.getElementById('verdict');
+
+let img = null;
+let boxes = [];        // 归一化 {x1,y1,x2,y2}
+let selected = -1;
+let dragging = null;   // {x0,y0,x1,y1} 归一化
+let reqId = null;
+
+function syncSize() {
+  if (!img) return;
+  const w = cv.parentElement.clientWidth - 24;
+  cv.width = w;
+  cv.height = Math.round(w * img.height / img.width);
+  draw();
+}
+
+function draw() {
+  if (!img) return;
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  ctx.drawImage(img, 0, 0, cv.width, cv.height);
+  const W = cv.width, H = cv.height;
+
+  boxes.forEach((b, i) => {
+    const x = b.x1 * W, y = b.y1 * H;
+    const w = (b.x2 - b.x1) * W, h = (b.y2 - b.y1) * H;
+    ctx.lineWidth = i === selected ? 3 : 2;
+    ctx.strokeStyle = i === selected ? '#E24B4A' : '#1D9E75';
+    ctx.strokeRect(x, y, w, h);
+  });
+
+  if (dragging) {
+    const x = Math.min(dragging.x0, dragging.x1) * W;
+    const y = Math.min(dragging.y0, dragging.y1) * H;
+    const w = Math.abs(dragging.x1 - dragging.x0) * W;
+    const h = Math.abs(dragging.y1 - dragging.y0) * H;
+    ctx.strokeStyle = '#378ADD';
+    ctx.setLineDash([5, 4]);
+    ctx.strokeRect(x, y, w, h);
+    ctx.setLineDash([]);
+  }
+
+  document.getElementById('nKeep').textContent = boxes.length;
+}
+
+function pos(e) {
+  const r = cv.getBoundingClientRect();
+  return {
+    x: Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)),
+    y: Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)),
+  };
+}
+
+function hit(p) {
+  for (let i = boxes.length - 1; i >= 0; i--) {
+    const b = boxes[i];
+    if (p.x >= b.x1 && p.x <= b.x2 && p.y >= b.y1 && p.y <= b.y2) return i;
+  }
+  return -1;
+}
+
+cv.addEventListener('mousedown', e => {
+  const p = pos(e);
+  const i = hit(p);
+  if (i >= 0) {
+    selected = i;
+    draw();
+  } else {
+    selected = -1;
+    dragging = { x0: p.x, y0: p.y, x1: p.x, y1: p.y };
+  }
+});
+
+cv.addEventListener('mousemove', e => {
+  if (!dragging) return;
+  const p = pos(e);
+  dragging.x1 = p.x;
+  dragging.y1 = p.y;
+  draw();
+});
+
+window.addEventListener('mouseup', e => {
+  if (!dragging) return;
+  const d = dragging;
+  dragging = null;
+  const w = Math.abs(d.x1 - d.x0), h = Math.abs(d.y1 - d.y0);
+  if (w > 0.01 && h > 0.004) {
+    boxes.push({
+      x1: Math.min(d.x0, d.x1), y1: Math.min(d.y0, d.y1),
+      x2: Math.max(d.x0, d.x1), y2: Math.max(d.y0, d.y1),
+    });
+    selected = boxes.length - 1;
+  }
+  draw();
+});
+
+window.addEventListener('keydown', e => {
+  if ((e.key === 'Delete' || e.key === 'Backspace') && selected >= 0) {
+    boxes.splice(selected, 1);
+    selected = -1;
+    draw();
+    e.preventDefault();
+  }
+});
+
+drop.addEventListener('click', () => {
+  const inp = document.createElement('input');
+  inp.type = 'file';
+  inp.accept = 'image/*';
+  inp.onchange = () => inp.files[0] && upload(inp.files[0]);
+  inp.click();
+});
+
+['dragover', 'dragenter'].forEach(t => drop.addEventListener(t, e => {
+  e.preventDefault(); drop.classList.add('hover');
+}));
+['dragleave', 'drop'].forEach(t => drop.addEventListener(t, e => {
+  e.preventDefault(); drop.classList.remove('hover');
+}));
+drop.addEventListener('drop', e => {
+  const f = e.dataTransfer.files[0];
+  if (f) upload(f);
+});
+
+async function upload(file) {
+  drop.textContent = '识别中…';
+  const fd = new FormData();
+  fd.append('file', file);
+  const r = await fetch('/api/predict', { method: 'POST', body: fd });
+  const data = await r.json();
+
+  drop.style.display = 'none';
+  wrap.style.display = 'block';
+  verdictEl.className = '';
+  verdictEl.style.display = 'none';
+
+  reqId = data.request_id;
+  boxes = data.boxes.slice();
+  selected = -1;
+
+  img = new Image();
+  img.onload = () => { syncSize(); };
+  img.src = data.image_url;
+
+  document.getElementById('nBoxes').textContent = data.boxes.length;
+  document.getElementById('nDel').textContent = '—';
+  document.getElementById('nAdd').textContent = '—';
+  document.getElementById('lat').textContent = data.latency_ms + ' ms';
+  document.getElementById('btnSubmit').disabled = false;
+  document.getElementById('btnOk').disabled = false;
+  refresh();
+}
+
+async function send(verdict) {
+  if (!reqId) return;
+  const body = { request_id: reqId, boxes: boxes, verdict: verdict };
+  const r = await fetch('/api/feedback', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  const d = await r.json();
+  const cls = d.action === 'reflow_enqueued' ? 'ok'
+            : d.action === 'reflow' ? 'act' : 'no';
+  verdictEl.className = cls;
+  verdictEl.innerHTML =
+    `<b>${d.action}</b><br>${d.reason}` +
+    `<br><span style="color:#5F5E5A">多画 ${d.n_extra} 个、漏画 ${d.n_missed} 个、` +
+    `只挪了位置 ${d.n_drift} 个</span>`;
+  document.getElementById('nDel').textContent = d.n_extra;
+  document.getElementById('nAdd').textContent = d.n_missed;
+  document.getElementById('btnSubmit').disabled = true;
+  document.getElementById('btnOk').disabled = true;
+  refresh();
+}
+
+document.getElementById('btnOk').onclick = () => send('correct');
+document.getElementById('btnSubmit').onclick = () => send('edited');
+document.getElementById('btnNext').onclick = () => {
+  wrap.style.display = 'none';
+  drop.style.display = 'block';
+  drop.textContent = '点击选择照片，或直接把照片拖进来';
+  img = null;
+  boxes = [];
+  selected = -1;
+  reqId = null;
+  verdictEl.className = '';
+  verdictEl.style.display = 'none';
+};
+window.addEventListener('resize', syncSize);
+
+async function refresh() {
+  const r = await fetch('/api/stats');
+  const s = await r.json();
+  document.getElementById('sReq').textContent = s.requests;
+  document.getElementById('sFb').textContent = s.feedback;
+  document.getElementById('sCorr').textContent = s.corrected;
+  document.getElementById('sRef').textContent = s.reflow_enqueued;
+  document.getElementById('sP95').textContent = s.latency_p95_ms + ' ms';
+  document.getElementById('modelTag').textContent =
+    `${s.model_tag} · conf ${s.conf}`;
+
+  const q = document.getElementById('quotaBox');
+  q.innerHTML = Object.entries(s.quota).map(([k, v]) => {
+    const pct = Math.min(100, v / s.quota_cap * 100);
+    return `<div class="stat"><span>${k}</span><b>${v}/${s.quota_cap}</b></div>
+            <div class="bar"><i style="width:${pct}%"></i></div>`;
+  }).join('');
+}
+
+async function loadModels() {
+  const r = await fetch('/api/models');
+  const d = await r.json();
+  const sel = document.getElementById('verSel');
+  sel.innerHTML = d.models.map(m => {
+    const flag = m.eligible ? '' : ' · 未过准入';
+    const star = m.tag === d.active ? ' · 线上' : '';
+    return `<option value="${m.tag}"${m.tag === d.active ? ' selected' : ''}>`
+         + `${m.tag}${star}${flag}</option>`;
+  }).join('');
+}
+
+async function switchTo(tag, force) {
+  const r = await fetch('/api/switch', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ tag, force: !!force }),
+  });
+  if (r.status === 409) {
+    const d = await r.json();
+    const info = d.detail
+      ? `\n\n该版本 mAP50=${d.detail.mAP50}，recall=${d.detail.recall}\n准入要求：${d.detail['阈值']}`
+      : '';
+    if (confirm(`${d.error}${info}\n\n仍要强制切换？`)) return switchTo(tag, true);
+    return false;
+  }
+  const d = await r.json();
+  if (d.error) { alert(d.error); return false; }
+  await loadModels();
+  await refresh();
+  return true;
+}
+
+document.getElementById('btnSwitch').onclick = () => {
+  const tag = document.getElementById('verSel').value;
+  switchTo(tag, false);
+};
+
+document.getElementById('btnRollback').onclick = async () => {
+  const r = await fetch('/api/rollback', { method: 'POST' });
+  const d = await r.json();
+  if (d.error) { alert(d.error); return; }
+  await loadModels();
+  await refresh();
+};
+
+loadModels();
+refresh();
+setInterval(refresh, 5000);
+</script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+[
+  {
+    "model": "r0_s44",
+    "page": "1",
+    "iou": 0.4,
+    "matched": 17,
+    "missed": 13,
+    "extra": 14
+  },
+  {
+    "model": "r0_s44",
+    "page": "1",
+    "iou": 0.5,
+    "matched": 11,
+    "missed": 19,
+    "extra": 20
+  },
+  {
+    "model": "r0_s44",
+    "page": "1",
+    "iou": 0.6,
+    "matched": 10,
+    "missed": 20,
+    "extra": 21
+  },
+  {
+    "model": "r0_s44",
+    "page": "4",
+    "iou": 0.4,
+    "matched": 4,
+    "missed": 11,
+    "extra": 14
+  },
+  {
+    "model": "r0_s44",
+    "page": "4",
+    "iou": 0.5,
+    "matched": 2,
+    "missed": 13,
+    "extra": 16
+  },
+  {
+    "model": "r0_s44",
+    "page": "4",
+    "iou": 0.6,
+    "matched": 0,
+    "missed": 15,
+    "extra": 18
+  },
+  {
+    "model": "phase5/r3_random_s44",
+    "page": "1",
+    "iou": 0.4,
+    "matched": 8,
+    "missed": 22,
+    "extra": 9
+  },
+  {
+    "model": "phase5/r3_random_s44",
+    "page": "1",
+    "iou": 0.5,
+    "matched": 4,
+    "missed": 26,
+    "extra": 13
+  },
+  {
+    "model": "phase5/r3_random_s44",
+    "page": "1",
+    "iou": 0.6,
+    "matched": 0,
+    "missed": 30,
+    "extra": 17
+  },
+  {
+    "model": "phase5/r3_random_s44",
+    "page": "4",
+    "iou": 0.4,
+    "matched": 4,
+    "missed": 11,
+    "extra": 15
+  },
+  {
+    "model": "phase5/r3_random_s44",
+    "page": "4",
+    "iou": 0.5,
+    "matched": 1,
+    "missed": 14,
+    "extra": 18
+  },
+  {
+    "model": "phase5/r3_random_s44",
+    "page": "4",
+    "iou": 0.6,
+    "matched": 0,
+    "missed": 15,
+    "extra": 19
+  },
+  {
+    "model": "phase5/r3_feedback_s44",
+    "page": "1",
+    "iou": 0.4,
+    "matched": 25,
+    "missed": 5,
+    "extra": 9
+  },
+  {
+    "model": "phase5/r3_feedback_s44",
+    "page": "1",
+    "iou": 0.5,
+    "matched": 15,
+    "missed": 15,
+    "extra": 19
+  },
+  {
+    "model": "phase5/r3_feedback_s44",
+    "page": "1",
+    "iou": 0.6,
+    "matched": 12,
+    "missed": 18,
+    "extra": 22
+  },
+  {
+    "model": "phase5/r3_feedback_s44",
+    "page": "4",
+    "iou": 0.4,
+    "matched": 9,
+    "missed": 6,
+    "extra": 10
+  },
+  {
+    "model": "phase5/r3_feedback_s44",
+    "page": "4",
+    "iou": 0.5,
+    "matched": 9,
+    "missed": 6,
+    "extra": 10
+  },
+  {
+    "model": "phase5/r3_feedback_s44",
+    "page": "4",
+    "iou": 0.6,
+    "matched": 3,
+    "missed": 12,
+    "extra": 16
+  }
+]

@@ -1,0 +1,4 @@
+﻿task,image,conf,pred,gt,keep,fix,redraw,del_only,add,touch,ratio
+31,tm_01_A,0.65,45,45,45,0,0,0,0,0,0.0
+32,tm_02_A,0.65,25,40,25,0,0,0,15,15,0.375
+33,tm_03_A,0.65,28,30,26,0,0,2,4,6,0.2

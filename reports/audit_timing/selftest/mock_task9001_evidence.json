@@ -1,0 +1,37 @@
+{
+  "focus_task_id": 9001,
+  "found_in_queried_projects": true,
+  "queried_project_ids": {
+    "A": 902,
+    "B": 903
+  },
+  "memberships": [
+    {
+      "project_id": 902,
+      "group": "A",
+      "annotation_count": 1,
+      "active_count": 1,
+      "cancelled_count": 0,
+      "prediction_count_at_query": 0,
+      "image_name": "9001.jpg",
+      "annotations": [
+        {
+          "annotation_id": 91001,
+          "annotation_state": "active",
+          "lead_time_raw": "10.0",
+          "lead_time_s": "10",
+          "duration_status": "ok",
+          "created_at": "2026-01-01T10:00:00Z",
+          "updated_at": "2026-01-01T10:00:00Z"
+        }
+      ]
+    }
+  ],
+  "evidence_limits": [
+    "仅记录公开只读 API 在本次查询时刻返回的字段，不代表历史时刻界面状态。",
+    "prediction_count_at_query 是查询时刻任务下挂着的预测条数，不能证明标注时是否展示过预标注。",
+    "lead_time 为平台记录值，本脚本无法核实其对应的人工操作过程。",
+    "项目归属只能证明任务当前位于哪个项目，不能单独解释历史文档/清单的冲突记载。",
+    "未读取 SQLite、未读取任务文本与标注结果内容。"
+  ]
+}

@@ -1,0 +1,49 @@
+# ---- 本地凭据（绝不入库）----
+.env
+*.env
+!.env.example
+
+# ---- 权重 ----
+*.pt
+*.pth
+*.pdparams
+*.pdmodel
+*.onnx
+*.engine
+
+# ---- 数据与运行产物 ----
+data/raw/
+data/pool/
+data/versions/
+data/export/
+data/test_locked/images/
+data/test_locked/labels/
+data/live/
+data/active/
+data/masked/
+data/b100/
+data/external_automark/
+data/external_candidates/
+ls_data/
+runs/
+outputs/
+logs/
+vendor/
+
+# ---- 压缩包与中间文件 ----
+*.zip
+*.bin
+*.joblib
+*.log
+*.err
+*.cache
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv*/
+.ipynb_checkpoints/
+
+# ---- 系统 ----
+.DS_Store
+Thumbs.db

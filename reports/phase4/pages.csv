@@ -1,0 +1,15 @@
+﻿index,pair,arm,parent,task,status,review,seconds,total,missed,extra,annotation,reference
+1,1,B,seed_train,238,ok,ok,10.961,45,0,0,231,245
+2,1,A,seed_train,231,ok,ok,81.452,45,0,0,238,256
+3,2,B,seed_val,239,ok,ok,4.738,45,0,0,232,254
+4,2,A,seed_val,232,ok,ok,83.681,45,1,1,239,249
+5,3,B,extra_val,240,ok,ok,1.885,30,0,0,233,258
+6,3,A,extra_val,233,ok,ok,62.306,30,0,0,240,247
+7,4,A,seed_train,234,ok,ok,50.392,30,0,0,241,251
+8,4,B,seed_train,241,ok,ok,6.221,30,0,0,234,250
+9,5,A,extra_val,235,ok,ok,52.495,30,0,0,242,253
+10,5,B,extra_val,242,ok,ok,2.166,30,0,0,235,248
+11,6,A,seed_train,236,ok,ok,65.94,31,2,1,243,255
+12,6,B,seed_train,243,ok,ok,1.271,30,0,0,236,257
+13,7,A,seed_train,237,ok,ok,64.088,30,0,0,244,246
+14,7,B,seed_train,244,ok,ok,1.703,30,0,0,237,252

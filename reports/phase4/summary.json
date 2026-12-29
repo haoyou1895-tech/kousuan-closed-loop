@@ -1,0 +1,93 @@
+{
+  "timed": 14,
+  "reviewed": 14,
+  "all_pages": {
+    "A": {
+      "pages": 7,
+      "mean": 65.76485714285714,
+      "median": 64.088,
+      "missed": 3,
+      "total": 241,
+      "extra": 2,
+      "miss_rate": 0.012448132780082987
+    },
+    "B": {
+      "pages": 7,
+      "mean": 4.135,
+      "median": 2.166,
+      "missed": 0,
+      "total": 240,
+      "extra": 0,
+      "miss_rate": 0.0
+    },
+    "paired_seconds_saved": [
+      70.491,
+      78.943,
+      60.421,
+      44.17100000000001,
+      50.329,
+      64.669,
+      62.38499999999999
+    ],
+    "mean_seconds_saved": 61.62985714285714,
+    "saving_fraction": 0.93712447377453,
+    "miss_rate_change": -0.012448132780082987
+  },
+  "validation_family": {
+    "A": {
+      "pages": 3,
+      "mean": 66.16066666666666,
+      "median": 62.306,
+      "missed": 1,
+      "total": 105,
+      "extra": 1,
+      "miss_rate": 0.009523809523809525
+    },
+    "B": {
+      "pages": 3,
+      "mean": 2.929666666666667,
+      "median": 2.166,
+      "missed": 0,
+      "total": 105,
+      "extra": 0,
+      "miss_rate": 0.0
+    },
+    "paired_seconds_saved": [
+      78.943,
+      60.421,
+      50.329
+    ],
+    "mean_seconds_saved": 63.231,
+    "saving_fraction": 0.9557189065003375,
+    "miss_rate_change": -0.009523809523809525
+  },
+  "training_family": {
+    "A": {
+      "pages": 4,
+      "mean": 65.468,
+      "median": 65.014,
+      "missed": 2,
+      "total": 136,
+      "extra": 1,
+      "miss_rate": 0.014705882352941176
+    },
+    "B": {
+      "pages": 4,
+      "mean": 5.039,
+      "median": 3.962,
+      "missed": 0,
+      "total": 135,
+      "extra": 0,
+      "miss_rate": 0.0
+    },
+    "paired_seconds_saved": [
+      70.491,
+      44.17100000000001,
+      64.669,
+      62.38499999999999
+    ],
+    "mean_seconds_saved": 60.429,
+    "saving_fraction": 0.9230310991629498,
+    "miss_rate_change": -0.014705882352941176
+  }
+}

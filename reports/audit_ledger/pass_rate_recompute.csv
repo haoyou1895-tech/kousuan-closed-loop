@@ -1,0 +1,6 @@
+﻿pass_rate_row,tag,has_detail_file,ledger_images,ledger_pass_rate,ledger_extra,ledger_missed,ledger_n_gt,detail_pages,passed_pages,recomputed_pass_rate,pass_rate_match,pages_with_extra,pages_with_missed,pages_with_both,recomputed_extra_boxes,extra_match,recomputed_missed_boxes,missed_match,recomputed_n_gt,n_gt_match,recomputed_mean_to_fix,mean_to_fix_match,recomputed_median_to_fix,median_to_fix_match,recomputed_worst20_to_fix,worst20_definition,worst20_to_fix_match,detail_duplicate_file_rows,detail_column_consistency_bad,duplicate_tag_in_pass_rate,duplicate_row_identical
+1,m0_v0,是,58,0.2759,167,15,1942,58,16,0.275862,是,41,8,7,167,是,15,是,1942,是,3.138,是,1.5,是,10.25,按to_fix降序取前12页(round(0.2*n))均值,是,0,0,否,否
+2,m2_v2_s43,是,58,0.5517,117,22,1942,58,32,0.551724,是,25,10,9,117,是,22,是,1942,是,2.397,是,0.0,是,9.333,按to_fix降序取前12页(round(0.2*n))均值,是,0,0,是,是
+3,m2_v2_s43,是,58,0.5517,117,22,1942,58,32,0.551724,是,25,10,9,117,是,22,是,1942,是,2.397,是,0.0,是,9.333,按to_fix降序取前12页(round(0.2*n))均值,是,0,0,是,是
+4,m3_v3_s42,是,58,0.431,151,13,1942,58,25,0.431034,是,32,8,7,151,是,13,是,1942,是,2.828,是,1.0,是,9.833,按to_fix降序取前12页(round(0.2*n))均值,是,0,0,否,否
+5,m3_v3_s43,是,58,0.569,134,21,1942,58,33,0.568966,是,24,10,9,134,是,21,是,1942,是,2.672,是,0.0,是,10.833,按to_fix降序取前12页(round(0.2*n))均值,是,0,0,否,否

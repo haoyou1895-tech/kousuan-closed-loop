@@ -1,0 +1,139 @@
+{
+  "images": 86,
+  "model_boxes": 3661,
+  "human_deleted": 130,
+  "human_kept": 3531,
+  "conf_deleted_mean": 0.4928,
+  "conf_kept_mean": 0.7979,
+  "rule_position": {
+    "flagged": 314,
+    "tp": 123,
+    "fp": 191,
+    "fn": 7,
+    "precision": 0.3917,
+    "recall": 0.9462,
+    "f1": 0.5541
+  },
+  "rule_conf_best": {
+    "flagged": 136,
+    "tp": 118,
+    "fp": 18,
+    "fn": 12,
+    "precision": 0.8676,
+    "recall": 0.9077,
+    "f1": 0.8872,
+    "threshold": 0.65
+  },
+  "rule_combo": {
+    "flagged": 337,
+    "tp": 130,
+    "fp": 207,
+    "fn": 0,
+    "precision": 0.3858,
+    "recall": 1.0,
+    "f1": 0.5567
+  },
+  "conf_curve": [
+    {
+      "flagged": 85,
+      "tp": 76,
+      "fp": 9,
+      "fn": 54,
+      "precision": 0.8941,
+      "recall": 0.5846,
+      "f1": 0.707,
+      "threshold": 0.5
+    },
+    {
+      "flagged": 101,
+      "tp": 89,
+      "fp": 12,
+      "fn": 41,
+      "precision": 0.8812,
+      "recall": 0.6846,
+      "f1": 0.7706,
+      "threshold": 0.55
+    },
+    {
+      "flagged": 121,
+      "tp": 107,
+      "fp": 14,
+      "fn": 23,
+      "precision": 0.8843,
+      "recall": 0.8231,
+      "f1": 0.8526,
+      "threshold": 0.6
+    },
+    {
+      "flagged": 136,
+      "tp": 118,
+      "fp": 18,
+      "fn": 12,
+      "precision": 0.8676,
+      "recall": 0.9077,
+      "f1": 0.8872,
+      "threshold": 0.65
+    },
+    {
+      "flagged": 156,
+      "tp": 126,
+      "fp": 30,
+      "fn": 4,
+      "precision": 0.8077,
+      "recall": 0.9692,
+      "f1": 0.8811,
+      "threshold": 0.7
+    },
+    {
+      "flagged": 264,
+      "tp": 130,
+      "fp": 134,
+      "fn": 0,
+      "precision": 0.4924,
+      "recall": 1.0,
+      "f1": 0.6599,
+      "threshold": 0.75
+    },
+    {
+      "flagged": 1813,
+      "tp": 130,
+      "fp": 1683,
+      "fn": 0,
+      "precision": 0.0717,
+      "recall": 1.0,
+      "f1": 0.1338,
+      "threshold": 0.8
+    }
+  ],
+  "zones": {
+    "上边缘": {
+      "total": 91,
+      "deleted": 38,
+      "delete_rate": 0.4176
+    },
+    "下边缘": {
+      "total": 205,
+      "deleted": 67,
+      "delete_rate": 0.3268
+    },
+    "右边缘": {
+      "total": 12,
+      "deleted": 12,
+      "delete_rate": 1.0
+    },
+    "左边缘": {
+      "total": 6,
+      "deleted": 6,
+      "delete_rate": 1.0
+    },
+    "中央正文": {
+      "total": 3347,
+      "deleted": 7,
+      "delete_rate": 0.0021
+    }
+  },
+  "cost_per_true_error": {
+    "by_position": 2.415,
+    "by_lowconf": 1.046
+  }
+}

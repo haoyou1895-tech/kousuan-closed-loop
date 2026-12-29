@@ -1,0 +1,57 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>算页 · 口算识别与模型管理</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff3f6;color:#152f42;font:16px/1.55 "Microsoft YaHei",sans-serif}header,nav,.row,footer{display:flex;align-items:center;gap:12px}header{background:#102d40;padding:14px 4vw;color:white}header strong{font-size:21px;letter-spacing:1px}header em{font:700 22px Georgia;background:#44d7bc;color:#102d40;padding:3px 9px;border-radius:8px}header small{color:#9dedde;margin-left:auto}main{max-width:1600px;margin:auto;padding:0 4vw}nav{gap:0;border-bottom:1px solid #d1dde3;margin:8px 0 20px}button,a{background:#fff;color:#145366;text-decoration:none;border:1px solid #cfdce3;border-radius:8px;font:inherit;cursor:pointer;padding:8px 15px;display:inline-block}button:hover,a:hover{border-color:#048274}nav button{flex:1;border:0;border-radius:0;background:none;padding:12px 0;white-space:nowrap;color:#52697a;border-bottom:3px solid transparent}nav .sel{border-color:#008576;color:#00695e;font-weight:bold}.go{background:#00776a;color:white;border-color:#00776a}header a,header button{background:#214357;color:white;border-color:#436177;font-size:14px}button:disabled{opacity:.6;cursor:wait}.row,footer{justify-content:space-between}h1,h2,p{margin:0}h1{font-size:clamp(23px,2vw,34px)}h2{font-size:19px}small,.muted{color:#536b7d;font-size:14px}.tag{color:#066b61;background:#ddf5ee;border-radius:6px;padding:4px 10px;font-size:14px}.red{color:#b04418;background:#fff0e6}.grid{display:grid;grid-template-columns:minmax(0,1.68fr) minmax(330px,1fr);gap:18px;margin:16px 0}article,aside{border:1px solid #dbe4ea;border-radius:15px;padding:clamp(16px,1.65vw,28px);background:white}aside{display:flex;flex-direction:column;gap:15px;justify-content:center}#paper{position:relative;width:100%;margin:14px auto;background:#fffef9;max-width:77vh}img{width:100%;display:block}i{position:absolute;border:2px solid #008472;background:#00a68c0a;cursor:pointer}i:hover,i.focus{z-index:2;background:#00ae9330}i.flag{border:2px dashed #d94e14;background:#ff721523;z-index:1}#read{text-align:center;min-height:26px;color:#00695e;font-weight:bold}.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kpis div{background:#f2f6f8;border-radius:10px;padding:12px}.kpis b{display:block;font-size:clamp(22px,2vw,36px)}.entry{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #e0e8ec}.entry b{font-variant-numeric:tabular-nums}.large{font-size:clamp(26px,2.6vw,47px);font-weight:bold;color:#047366}.warn{color:#bc481f}table{width:100%;border-collapse:collapse;margin:20px 0;font-size:clamp(16px,1.45vw,23px);font-variant-numeric:tabular-nums}th,td{text-align:right;padding:1.4vh 10px;border-bottom:1px solid #dce6ec}th{background:#f0f5f8;font-size:16px}td:first-child,th:first-child{text-align:left}tr:last-child td{font-weight:bold}footer{padding-bottom:16px}#bars{margin:30px 0}.track{height:24px;border-radius:5px;background:#ecf2f5;margin:8px 0 24px;overflow:hidden}.track div{height:100%;background:#608199}.track .best{background:#058778}.mono{font-family:Consolas,monospace}.pill{padding:10px 12px;text-align:left;font-size:18px}.pill.active{background:#fff2e8;border-color:#db5e29;color:#a03206}#extra{display:flex;flex-wrap:wrap;gap:8px}svg{width:100%;height:auto}#plot{padding:12px 0}#runmsg{min-height:22px}@media(max-height:780px){header{padding:10px 4vw}nav{margin:2px 0 12px}nav button{padding:10px 0}.grid{margin:10px 0}article,aside{padding:14px 18px}aside{gap:10px}#paper{max-width:67vh;margin:6px auto}.entry{padding:7px 0}#bars{margin:18px 0}}@media(max-width:850px){.grid{display:block}aside{margin-top:12px}header,nav,.row{flex-wrap:wrap}nav button{min-width:28%}header small{margin:0}main{padding:0 12px}}
+</style>
+<header><em>∑</em><strong>算页　口算识别与模型管理</strong><small id=health>● 本地档案</small><a target=_blank href="http://127.0.0.1:8783/ink">手写作业</a><a target=_blank href="http://127.0.0.1:8783/">在线工作台 ↗</a><button id=full>全屏</button></header>
+<main><nav></nav><div class=row><h1></h1><span id=badge class=tag></span></div><div class=grid><article></article><aside></aside></div><footer><small id=meta></small><button class=go id=next></button></footer></main>
+<script>
+const D=__FLOW__,photo='data:image/png;base64,__PIC__',q=s=>document.querySelector(s), online=location.protocol==='http:',labels=['作业识别','逐题反馈','标注回流','数据版本','训练对照','上线验收'],titles=['手写口算 · 12 道横式题','检测框与原始转录','Label Studio · 任务 #260','训练数据版本','选样策略与模型进化','候选版本准入'],next=['查看原始反馈','查看回流任务','查看数据版本','查看训练对照','查看上线验收','返回作业识别']
+let n=0,busy=false,live=null,error='',marked=false,detail=12
+const rows=D.prediction.rows
+function entries(a){return a.map(([l,r])=>'<div class=entry><span>'+l+'</span><b>'+r+'</b></div>').join('')}
+function metrics(a){return '<div class=kpis>'+a.map(([l,r])=>'<div><small>'+l+'</small><b>'+r+'</b></div>').join('')+'</div>'}
+function table(a){return '<table>'+a.map((r,j)=>'<tr>'+r.map(c=>j?'<td>'+c+'</td>':'<th>'+c+'</th>').join('')+'</tr>').join('')+'</table>'}
+function paper(list,title){
+ q('article').innerHTML='<div class=row><h2>'+title+'</h2><small>'+list.length+' 个框</small></div><div id=paper><img src="'+photo+'"></div><div id=read></div>'
+ list.forEach((r,j)=>{let [x,y,a,b]=r.box,e=document.createElement('i');e.style.cssText='left:'+100*x+'%;top:'+100*y+'%;width:'+100*(a-x)+'%;height:'+100*(b-y)+'%';if(n===1&&j===detail)e.className='flag';e.onclick=e.onmouseenter=()=>q('#read').textContent='#'+(j+1)+'　'+(r.text||'空白');q('#paper').append(e)})
+ q('#read').textContent=n===1?'#'+(detail+1)+'　'+rows[detail].text:n===2?'第 3 题　36/4=9':list.length?'R3　·　YOLO + PaddleOCR':'原始输入　1440 × 864'
+}
+function show(i){
+ n=i;q('nav').innerHTML=labels.map((x,k)=>'<button class="'+(i===k?'sel':'')+'" onclick="show('+k+')">0'+(k+1)+'　'+x+'</button>').join('')
+ q('h1').textContent=titles[i];q('#next').textContent=next[i]+'　→'
+ q('#badge').textContent=[live?'R3 · 实时推理':'R3 · 历史样本','历史快照 · 本地复核','已复核 · 历史任务','已冻结','开发集 · 三种子','未通过 · 保留 R3'][i]
+ q('#badge').className='tag'+(i===5?' red':'')
+ q('#meta').textContent=['来源：浏览器手写作业','原始请求 '+D.prediction.id+'　·　本地标记不写入训练集','项目 10　/　任务 260　/　标注 259','版本 '+D.version,'固定开发验证集　·　24 页 / 957 题','回流候选　·　种子 44　·　历史验收记录'][i]
+ let side=q('aside'),art=q('article')
+ if(i===0){
+ let p=live||D.prediction;paper(p.rows,live?'实时识别结果':'首次识别快照')
+ side.innerHTML='<h2>整页识别</h2>'+metrics([['题目数',12],['检测框',p.rows.length],['模型','R3']])+entries([['定位','YOLOv8n'],['文字识别','PaddleOCR'],['历史反馈','5 处']])+(online?'<button id=run class=go onclick="runModel()" '+(busy?'disabled':'')+'>'+(busy?'识别中…':'实时识别')+'</button>':'')+'<small id=runmsg></small>'
+ q('#runmsg').textContent=busy?'R3 正在处理图像':error|| (live?'本次耗时 '+live.seconds+' 秒':'历史任务 #260')
+ }
+ if(i===1){
+ paper(rows,'同一区域 · 两个预测框')
+ side.innerHTML='<h2>第 2 行 · 左侧</h2>'+[10,12].map(k=>'<button onclick="detail='+k+';show(1)" class="pill '+(detail===k?'active':'')+'">#'+(k+1)+'　　 '+rows[k].text+'</button>').join('')+'<div class=muted>原始笔迹</div><div class=large>36 ÷ 4 = 9</div>'+(detail===12?'<button class=go onclick="marked=!marked;show(1)">'+(marked?'✓ 已标记错读':'标记错读')+'</button>':'<span class=tag>与笔迹一致</span>')+'<small>历史上报　错读、框偏、多框</small>'
+ }
+ if(i===2){
+ paper(D.regions,'整页复核结果')
+ side.innerHTML='<h2>回流记录</h2>'+metrics([['预测框',18],['用户标记',5],['核定框',12]])+entries([['任务来源','用户手写上报'],['整页标注','AI 辅助复核'],['状态','已导出'],['重复上报','按图像摘要去重']])+'<a target=_blank href="http://localhost:8080/projects/10/data?task=260">打开任务 #260 ↗</a>'
+ }
+ if(i===3){
+ art.innerHTML='<h2>数据集增量</h2>'+table([['数据','原 R3','回流候选','变化'],['训练页数',48,49,'+1'],['训练题量',1929,1941,'+12'],['验证页数',24,24,0],['验证题量',957,957,0]])+'<small>原始图像 → 标注区域 → 数据清单 → 版本摘要</small>'
+ side.innerHTML='<h2>任务 #260</h2><div class=large>12 条标注</div>'+entries([['YOLO','图像 + 题框坐标'],['PaddleOCR','裁图 + 文字'],['数据来源','1 页用户手写'],['版本号','<span class=mono>'+D.version+'</span>']])
+ }
+ if(i===4){
+ art.innerHTML='<h2>等题量对照 · 累计修改次数</h2><div id=bars>'+[['等题量随机',474],['多样性选样',450],['原反馈选样',419]].map(([l,v])=>'<div class=row><b>'+l+'</b><b>'+v+'</b></div><div class=track><div class="'+(v===419?'best':'')+'" style="width:'+v/5+'%"></div></div>').join('')+'</div><small>每组新增 24 页、972 题，3 次开发集评估合计。独立于任务 260 的单页回流实验。</small>'
+ side.innerHTML='<h2>反馈组相对等题量随机组</h2><div class=large>少改 11.60%</div>'+entries([['开发集少改','55 处'],['其中多框减少','58 处']])+'<h2>历史锁定集 · 整题准确率</h2>'+entries([['反馈组选样','77.97%'],['等题量随机','79.56%']])+'<small>单种子 44 · 1,879 道可核对题目</small>'
+ }
+ if(i===5){
+ art.innerHTML='<h2>固定验证集 · 957 道题</h2>'+table([['指标','原 R3','回流候选','变化'],['正确题数',852,840,'−12'],['漏题',4,5,'+1'],['多框',32,50,'+18'],['错读',101,112,'+11'],['总修改量',137,167,'+30']])
+ side.innerHTML='<h2>上线决策</h2><div class="large warn">拒绝上线</div>'+entries([['总修改量','167 ≥ 137'],['漏题','5 > 4'],['整题正确','840 < 852']])+'<div class=tag>原服务版本 R3 未被替换</div><a href="http://127.0.0.1:8783/" target=_blank>版本管理 ↗</a>'
+ }
+}
+async function runModel(){if(busy)return;busy=true;error='';show(0);try{let r=await fetch('/run',{method:'POST',headers:{'X-Class':'1'},signal:AbortSignal.timeout(95000)});if(!r.ok)throw Error();live=await r.json()}catch{live=null;error='推理暂不可用 · 当前显示历史快照'}finally{busy=false;if(n===0)show(0)}}
+q('#next').onclick=()=>show((n+1)%6);q('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+onkeydown=e=>{if(e.key==='ArrowRight')show((n+1)%6);if(e.key==='ArrowLeft')show(Math.max(0,n-1));if(e.key.toLowerCase()==='f')q('#full').click()}
+async function health(){try{let s=await(await fetch('/status')).json();q('#health').textContent=s.api?(s.ls?'● 服务在线':'● 识别在线'):'● 历史快照';if(!s.api||!s.ls)setTimeout(health,8000)}catch{q('#health').textContent='● 历史快照'}}
+show(0);if(online)health()
+</script></html>

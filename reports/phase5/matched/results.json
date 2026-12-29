@@ -1,0 +1,38 @@
+[
+  {
+    "seed": 42,
+    "arm": "matched",
+    "edits_page": 6.25,
+    "accuracy": 0.8819226750261233
+  },
+  {
+    "seed": 42,
+    "arm": "feedback",
+    "edits_page": 5.958333333333333,
+    "accuracy": 0.890282131661442
+  },
+  {
+    "seed": 43,
+    "arm": "matched",
+    "edits_page": 7.75,
+    "accuracy": 0.8829676071055381
+  },
+  {
+    "seed": 43,
+    "arm": "feedback",
+    "edits_page": 5.791666666666667,
+    "accuracy": 0.8798328108672936
+  },
+  {
+    "seed": 44,
+    "arm": "matched",
+    "edits_page": 5.75,
+    "accuracy": 0.8986415882967607
+  },
+  {
+    "seed": 44,
+    "arm": "feedback",
+    "edits_page": 5.708333333333333,
+    "accuracy": 0.890282131661442
+  }
+]

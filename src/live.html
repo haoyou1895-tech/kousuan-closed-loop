@@ -1,0 +1,182 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>逐题反馈 · 作业识别</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf1f5;color:#163247;font:15px/1.5 "Microsoft YaHei",sans-serif;display:flex;flex-direction:column;height:100dvh}
+header,footer,.bar,.tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,footer{background:white;padding:12px 2vw}
+h1{font-size:19px;margin:0 14px 0 0}small,#status{font-size:13px;color:#456071}#old{color:#984c13}#progress{font-weight:bold;color:#007364}
+main{display:grid;grid-template-columns:52% 48%;min-height:0;flex:1}
+section{overflow:auto;padding:0 10px 20px}.bar{position:sticky;top:0;z-index:4;padding:9px 0;background:#edf1f5}
+button,select,input{font:inherit;color:inherit;border:1px solid #cbd6e0;border-radius:7px;background:white;padding:6px 10px}
+button,select{cursor:pointer}button:hover{border-color:#008572}button:disabled{opacity:.45;cursor:default}
+button.on,.primary{color:white;background:#007567;border-color:#007567}.primary{font-weight:600;padding:9px 18px}
+#pic{position:relative;user-select:none}#page{width:100%;display:block;pointer-events:none}.box{position:absolute;border:1.5px solid #0085d6;cursor:pointer}
+.box.bad{border:2px solid #cb4b1d;background:#ff860020}.box.add{border:2px dashed #982cc6;background:#bf36ff17}
+.box.focus{outline:3px solid #00ad88}.drawing{touch-action:none;cursor:crosshair}.drawing .box{pointer-events:none}
+article{background:white;border:2px solid transparent;border-radius:11px;padding:10px;margin:0 0 7px;scroll-margin-top:70px}
+article.bad{border-color:#e5996d}article.focus{border-color:#029c81}
+.row{display:grid;grid-template-columns:42px 46% 1fr;gap:8px;align-items:center;cursor:pointer}
+canvas{width:100%;max-height:110px;object-fit:contain}code{font:bold 18px monospace;overflow-wrap:anywhere}
+.tools{margin-top:7px;gap:5px}.tools button{font-size:13px;padding:4px 9px}.tools input{min-width:120px;flex:1;font-size:14px}
+.tools .on{background:#ac4418;border-color:#ac4418}#status{margin-left:auto}footer{box-shadow:0 -2px 9px #1232}
+details[open]{width:100%}summary{cursor:pointer}label{margin-right:10px}#count{font-weight:600}#note{color:#a33}
+@media(max-width:880px){main{grid-template-columns:43% 57%}.row{grid-template-columns:32px 1fr}.row code{grid-column:2}header,footer{padding:7px}body{font-size:13px}}
+</style>
+<header><input type="file" accept="image/*" id="upload"><select id="version"><option>R3</option><option>R2</option><option>R0</option></select><label><input id="half" type="checkbox">FP16</label><button id="go" class="primary">识别作业</button><span id="pending"></span><a href="/">重新上传</a></header><header><h1>算式识别 · 逐题反馈</h1><span id="progress"></span><span id="old"></span>
+<small>对照纸面检查，算错但抄对也算对。* 表示 ×，/ 表示 ÷。只改有问题的题。</small></header>
+<main><section id="left"><div class="bar"><button id="draw">＋ 框出漏题</button><button id="zoom">放大原图</button><small id="hint">点击蓝框定位右侧题目</small></div>
+<div id="pic"><img id="page" draggable="false" alt="原始作业"></div></section>
+<section id="right"><div class="bar"><b>原图与识别结果</b><span id="count"></span><button id="filter">只看已标</button></div><div id="list"></div></section></main>
+<footer><details id="more"><summary>整页反馈（无法定位时选用）</summary><div id="general"></div></details>
+<label><input id="ok" type="checkbox">整页全对</label><span id="status">正在读取</span><span id="note"></span><button class="primary" id="save" disabled>保存并继续</button></footer>
+<script>
+const $=id=>document.getElementById(id),pic=$('pic'),img=$('page'),btn=$('save'),list=$('list')
+let task,key,state,start,drag=null,drawing=false,busy=false,only=false,ready=false
+const types=['漏题','多框','框偏','错读','看不清']
+const marked=r=>r.types.length>0
+const time=()=>state.seconds+(performance.now()-start)/1000
+function update(){
+ const items=state.rows.filter(marked)
+ if(items.length||state.general.length)state.ok=false
+ $('ok').checked=state.ok;$('ok').disabled=!!(items.length||state.general.length)
+ $('count').textContent=items.length+' 处已标 · '+state.rows.filter(r=>r.row!==null).length+' 个预测框'
+ btn.disabled=!ready||busy||drawing||!(state.ok||items.length||state.general.length)
+ for(const r of state.rows){
+  const card=$('r'+r.uid),box=$('b'+r.uid)
+  if(!card||!box)continue
+  card.classList.toggle('bad',marked(r));box.classList.toggle('bad',marked(r))
+  card.hidden=only&&!marked(r)
+  for(const b of card.querySelectorAll('[data-type]'))b.classList.toggle('on',r.types.includes(b.dataset.type))
+ }
+ if(ready)try{localStorage.setItem(key,JSON.stringify({...state,seconds:time()}));$('status').textContent='草稿已保存在本机'}catch(e){$('status').textContent='无法保存草稿，请勿刷新'}
+}
+function mode(on){
+ drawing=on;drag=null;$('temp')?.remove();pic.classList.toggle('drawing',on);$('draw').classList.toggle('on',on)
+ $('draw').textContent=on?'取消画框':'＋ 框出漏题';$('hint').textContent=on?'在左图拖出一道完整算式':'点击蓝框定位右侧题目';update()
+}
+function position(el,b){
+ const [x,y,u,v]=b
+ Object.assign(el.style,{left:x*100+'%',top:y*100+'%',width:(u-x)*100+'%',height:(v-y)*100+'%'})
+}
+function point(e){
+ const r=pic.getBoundingClientRect(),clamp=x=>Math.min(1,Math.max(0,x))
+ return [clamp((e.clientX-r.left)/r.width),clamp((e.clientY-r.top)/r.height)]
+}
+function rect(e){
+ const [x,y]=point(e),[a,b]=drag
+ return [Math.min(x,a),Math.min(y,b),Math.max(x,a),Math.max(y,b)]
+}
+pic.onpointerdown=e=>{
+ if(!drawing||e.button!==0)return
+ e.preventDefault();pic.setPointerCapture(e.pointerId);drag=point(e)
+ const el=document.createElement('div');el.id='temp';el.className='box add';pic.append(el)
+}
+pic.onpointermove=e=>{if(drag)position($('temp'),rect(e))}
+pic.onpointercancel=()=>mode(false)
+pic.onpointerup=e=>{
+ if(!drag)return
+ const b=rect(e);mode(false)
+ if(b[2]-b[0]<.005||b[3]-b[1]<.003){$('note').textContent='框太小，请重新拖动';return}
+ $('note').textContent=''
+ const r={row:null,uid:'m'+Date.now(),box:b,types:['漏题'],correction:''}
+ state.rows.push(r);card(r);update();focusRow(r,true)
+}
+function focusRow(r,toRight){
+ for(const el of document.querySelectorAll('.focus'))el.classList.remove('focus')
+ if(toRight&&only&&!marked(r))$('filter').click()
+ const a=$('r'+r.uid),b=$('b'+r.uid)
+ a.classList.add('focus');b.classList.add('focus')
+ ;(toRight?a:b).scrollIntoView({block:'center',inline:'center'})
+}
+function card(r){
+ const add=r.row===null,p=add?null:task.rows[r.row],b=add?r.box:p.box
+ const box=document.createElement('div');box.id='b'+r.uid;box.className=add?'box add':'box'
+ position(box,b);pic.append(box);box.onclick=()=>{if(!drawing)focusRow(r,true)}
+ const a=document.createElement('article');a.id='r'+r.uid
+ a.innerHTML='<div class="row"><b></b><canvas></canvas><code></code></div><div class="tools"></div>'
+ const line=a.firstChild,tools=a.lastChild,c=line.querySelector('canvas')
+ line.onclick=()=>focusRow(r,false)
+ line.firstChild.textContent=add?'漏题':'#'+(r.row+1)
+ line.lastChild.textContent=add?'新增漏题':p.text||'（空）'
+ const [x,y,u,v]=b,W=img.naturalWidth,H=img.naturalHeight
+ c.width=Math.max(1,Math.round(W*(u-x)));c.height=Math.max(1,Math.round(H*(v-y)))
+ c.getContext('2d').drawImage(img,x*W,y*H,(u-x)*W,(v-y)*H,0,0,c.width,c.height)
+ const input=document.createElement('input');input.placeholder='可选：输入完整算式';input.maxLength=120;input.value=r.correction
+ input.oninput=()=>{
+  r.correction=input.value.trim()
+  if(!add&&r.correction&&r.correction!==p.text)r.types=[...new Set([...r.types.filter(t=>t!=='多框'),'错读'])]
+  update()
+ }
+ for(const t of (add?['撤销漏题']:['错读','多框','框偏','看不清'])){
+  const b=document.createElement('button');b.textContent=t;b.dataset.type=t
+  b.onclick=()=>{
+   if(add){state.rows=state.rows.filter(q=>q!==r);a.remove();box.remove()}
+   else{
+    if(r.types.includes(t))r.types=r.types.filter(x=>x!==t)
+    else r.types=t==='多框'?[t]:[...r.types.filter(x=>x!=='多框'),t]
+    if(!r.types.includes('错读'))input.value=r.correction=''
+   }
+   update()
+  };tools.append(b)
+ }
+ tools.append(input);list.append(a)
+}
+$('filter').onclick=()=>{only=!only;$('filter').textContent=only?'显示全部':'只看已标';update()}
+$('zoom').onclick=()=>{pic.style.width=pic.style.width?'':'160%';$('zoom').textContent=pic.style.width?'还原':'放大原图'}
+$('draw').onclick=()=>mode(!drawing)
+$('ok').onchange=()=>{state.ok=$('ok').checked;update()}
+async function load(prediction){
+ ready=false;btn.disabled=true;$('note').textContent='';$('old').textContent='';$('status').textContent='正在读取'
+ task=prediction
+ const n=task.id
+ $('progress').textContent=task.version+' · '+task.seconds+' 秒'
+ if(task.old.length)$('old').textContent='旧版曾标记 '+task.old.join('、')+'，请补充具体位置'
+ key='review2-'+task.snapshot+'-'+n
+ img.src='/img/'+n;await img.decode()
+ let draft=null;try{draft=JSON.parse(localStorage.getItem(key))}catch(e){}
+ state=draft||{rows:task.rows.map((p,i)=>({uid:String(i),row:i,types:[],correction:''})).sort((a,b)=>task.rows[a.row].box[1]-task.rows[b.row].box[1]),general:[],seconds:0,ok:false}
+ start=performance.now();list.replaceChildren();$('general').replaceChildren();$('more').open=!!state.general.length
+ pic.querySelectorAll('.box').forEach(b=>b.remove());only=false;$('filter').textContent='只看已标'
+ for(const t of types){
+  const l=document.createElement('label'),i=document.createElement('input');i.type='checkbox';i.checked=state.general.includes(t)
+  i.onchange=()=>{state.general=i.checked?[...state.general,t]:state.general.filter(x=>x!==t);update()};l.append(i,t);$('general').append(l)
+ }
+ state.rows.forEach(card);$('left').scrollTop=$('right').scrollTop=0
+ ready=true;mode(false)
+}
+btn.onclick=async()=>{
+ if(btn.disabled)return
+ const items=state.rows.filter(marked)
+ if(items.some(r=>r.row!==null&&r.correction&&r.correction===task.rows[r.row].text)){$('note').textContent='改正内容与预测相同，请清空或修改';return}
+ busy=true;btn.disabled=true;document.querySelector('main').inert=true;document.querySelector('footer').inert=true
+ const body=JSON.stringify({id:task.id,snapshot:task.snapshot,items,general:state.general,seconds:time(),ok:state.ok})
+ try{
+  const res=await fetch('/submit',{method:'POST',headers:{'Content-Type':'application/json'},body})
+  if(!res.ok){$('note').textContent=res.status===409?'进度已变，请刷新':'保存失败，请检查标记';return}
+  const data=await res.json();ready=false;localStorage.removeItem(key)
+  location.href='/?saved='+data.saved
+ }catch(e){$('note').textContent='请刷新核对进度'}finally{busy=false;document.querySelector('main').inert=false;document.querySelector('footer').inert=false;if(ready)update()}
+}
+window.onpagehide=()=>{if(ready&&!busy)update()}
+
+document.querySelector('main').hidden=true
+document.querySelector('footer').style.display='none'
+$('status').textContent=''
+$('progress').textContent=location.search?'反馈已保存':'选择一张作业照片'
+fetch('/queue').then(r=>r.json()).then(q=>$('pending').textContent='待复核 '+q.length+' 张')
+$('go').onclick=async()=>{
+ const file=$('upload').files[0]
+ if(!file)return
+ $('go').disabled=true
+ $('progress').textContent='正在检测和识别，请稍候'
+ try{
+ const form=new FormData()
+ form.append('file',file)
+ const res=await fetch('/predict?version='+$('version').value+'&half='+$('half').checked,{method:'POST',body:form})
+ if(!res.ok)throw Error()
+ document.querySelector('main').hidden=false
+ document.querySelector('footer').style.display='flex'
+ await load(await res.json())
+ }catch(e){$('progress').textContent='识别失败，请检查图片或服务日志'}
+ finally{$('go').disabled=false}
+}
+</script></html>
